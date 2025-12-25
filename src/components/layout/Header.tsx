@@ -49,15 +49,6 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
               </span>
             </Link>
 
-            {/* Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-6 ml-4">
-              <Link to="/" className="text-foreground text-sm hover:text-foreground/80 transition-colors">Home</Link>
-              <Link to="/docs" className="text-foreground/70 text-sm hover:text-foreground transition-colors">Docs</Link>
-              <Link to="/api" className="text-foreground/70 text-sm hover:text-foreground transition-colors">API</Link>
-              <Link to="/pricing" className="text-foreground/70 text-sm hover:text-foreground transition-colors">Pricing</Link>
-              <Link to="/blog" className="text-foreground/70 text-sm hover:text-foreground transition-colors">Blog</Link>
-              <Link to="/community" className="text-foreground/70 text-sm hover:text-foreground transition-colors">Community</Link>
-            </nav>
           </div>
 
           {/* Right: Search, Theme, CTA */}
@@ -89,10 +80,6 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
               {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
 
-            {/* Get Started CTA */}
-            <Button className="hidden sm:flex bg-gradient-primary hover:opacity-90 text-foreground font-medium h-9 px-4">
-              Get Started
-            </Button>
           </div>
         </div>
       </header>
