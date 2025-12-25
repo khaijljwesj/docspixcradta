@@ -75,38 +75,38 @@
     --background: 0 0% 11%;
     --foreground: 0 0% 100%;
 
-    --card: 0 0% 16%;
+    --card: 0 0% 17%;
     --card-foreground: 0 0% 100%;
 
     --popover: 0 0% 14%;
     --popover-foreground: 0 0% 100%;
 
     --primary: 190 100% 50%;
-    --primary-foreground: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 270 91% 65%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 70%;
 
-    --accent: 270 91% 65%;
+    --accent: 0 0% 18%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 22%;
-    --input: 0 0% 22%;
+    --border: 0 0% 23%;
+    --input: 0 0% 23%;
     --ring: 190 100% 50%;
 
     --sidebar-background: 0 0% 11%;
     --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 190 100% 50%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 270 91% 65%;
+    --sidebar-primary: 0 0% 18%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 18%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 0 0% 22%;
+    --sidebar-border: 0 0% 23%;
     --sidebar-ring: 190 100% 50%;
 
     --chart-1: 190 100% 50%;
@@ -118,7 +118,7 @@
     --success: 160 84% 39%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 0%;
+    --warning-foreground: 0 0% 100%;
     --info: 210 100% 50%;
     --info-foreground: 0 0% 100%;
   }
@@ -197,11 +197,11 @@
   }
 
   .sidebar-link {
-    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:brightness-125 transition-all duration-200;
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-foreground/80 hover:text-foreground hover:bg-muted/50 transition-all duration-200;
   }
 
   .sidebar-link.active {
-    @apply text-foreground bg-primary rounded-lg font-medium;
+    @apply text-foreground bg-muted;
   }
 
   .code-block {
