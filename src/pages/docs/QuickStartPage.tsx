@@ -5,6 +5,7 @@ import DocsLayout from "@/components/layout/DocsLayout";
 import TableOfContents from "@/components/layout/TableOfContents";
 import Callout from "@/components/docs/Callout";
 import CodeBlock from "@/components/docs/CodeBlock";
+import StructuredData from "@/components/seo/StructuredData";
 
 const tocItems = [
   { id: "prerequisites", title: "Prerequisites", level: 2 },
@@ -18,6 +19,12 @@ const tocItems = [
 const QuickStartPage = () => {
   return (
     <DocsLayout>
+      <StructuredData
+        type="TechArticle"
+        title="Quick Start Guide - PixCraft AI"
+        description="Get up and running with PixCraft AI in just 5 minutes. Learn how to create stunning AI-generated images from scratch."
+        url="/docs"
+      />
       <div className="flex">
         <article className="flex-1 min-w-0 px-6 py-8 max-w-4xl mx-auto xl:mx-0 xl:max-w-none xl:pr-8">
           {/* Breadcrumb */}

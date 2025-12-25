@@ -4,10 +4,17 @@ import { ChevronRight, Clock, Mail, MessageSquare, CreditCard, HelpCircle, Arrow
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import DocsLayout from "@/components/layout/DocsLayout";
+import StructuredData from "@/components/seo/StructuredData";
 
 const ContactPage = () => {
   return (
     <DocsLayout>
+      <StructuredData
+        type="WebPage"
+        title="Contact Us - PixCraft AI Support"
+        description="Get in touch with PixCraft AI support team. Contact us for product questions, billing inquiries, feature requests, and general assistance."
+        url="/docs/contact"
+      />
       <Helmet>
         <title>Contact Us - PixCraft AI Support | PixCraft AI</title>
         <meta name="description" content="Get in touch with PixCraft AI support team. Contact us for product questions, billing inquiries, feature requests, and general assistance at pixcraftai1@gmail.com." />
