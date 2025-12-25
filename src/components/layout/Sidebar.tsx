@@ -110,9 +110,9 @@ const navSections: { title?: string; items: NavItem[] }[] = [
         icon: <CreditCard className="h-4 w-4" />,
         items: [
           { title: "Free Plan", href: "/docs/free-plan" },
-          { title: "Pro Plan", href: "/docs/pro-plan" },
-          { title: "Team Plan", href: "/docs/team-plan" },
-          { title: "Enterprise", href: "/docs/enterprise" },
+          { title: "Basic Plan ($3/mo)", href: "/docs/basic-plan" },
+          { title: "Premium Plan ($5/mo)", href: "/docs/premium-plan" },
+          { title: "Pro Plan ($8/mo)", href: "/docs/pro-plan" },
         ],
       },
       {

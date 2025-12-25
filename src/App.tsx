@@ -30,6 +30,10 @@ import CanvasEditorPage from "./pages/docs/CanvasEditorPage";
 import ImageUpscalingPage from "./pages/docs/ImageUpscalingPage";
 import RemixVariationsPage from "./pages/docs/RemixVariationsPage";
 import CommunitySharingPage from "./pages/docs/CommunitySharingPage";
+import FreePlanPage from "./pages/docs/FreePlanPage";
+import BasicPlanPage from "./pages/docs/BasicPlanPage";
+import PremiumPlanPage from "./pages/docs/PremiumPlanPage";
+import ProPlanPage from "./pages/docs/ProPlanPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -69,6 +73,10 @@ const App = () => (
           <Route path="/docs/upscaling" element={<ImageUpscalingPage />} />
           <Route path="/docs/remix" element={<RemixVariationsPage />} />
           <Route path="/docs/community" element={<CommunitySharingPage />} />
+          <Route path="/docs/free-plan" element={<FreePlanPage />} />
+          <Route path="/docs/basic-plan" element={<BasicPlanPage />} />
+          <Route path="/docs/premium-plan" element={<PremiumPlanPage />} />
+          <Route path="/docs/pro-plan" element={<ProPlanPage />} />
           {/* Placeholder routes */}
           <Route path="/docs/*" element={<Index />} />
           <Route path="/api" element={<APIOverviewPage />} />
