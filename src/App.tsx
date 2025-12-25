@@ -17,6 +17,11 @@ import StyleTransferPage from "./pages/docs/StyleTransferPage";
 import InpaintingPage from "./pages/docs/InpaintingPage";
 import BackgroundRemovalPage from "./pages/docs/BackgroundRemovalPage";
 import BatchGenerationPage from "./pages/docs/BatchGenerationPage";
+import AspectRatiosPage from "./pages/docs/AspectRatiosPage";
+import ModelsPage from "./pages/docs/ModelsPage";
+import AdvancedParamsPage from "./pages/docs/AdvancedParamsPage";
+import NegativePromptsPage from "./pages/docs/NegativePromptsPage";
+import SeedControlPage from "./pages/docs/SeedControlPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -43,6 +48,11 @@ const App = () => (
           <Route path="/docs/inpainting" element={<InpaintingPage />} />
           <Route path="/docs/background-removal" element={<BackgroundRemovalPage />} />
           <Route path="/docs/batch-generation" element={<BatchGenerationPage />} />
+          <Route path="/docs/aspect-ratios" element={<AspectRatiosPage />} />
+          <Route path="/docs/models" element={<ModelsPage />} />
+          <Route path="/docs/advanced-parameters" element={<AdvancedParamsPage />} />
+          <Route path="/docs/negative-prompts" element={<NegativePromptsPage />} />
+          <Route path="/docs/seed-control" element={<SeedControlPage />} />
           {/* Placeholder routes */}
           <Route path="/docs/*" element={<Index />} />
           <Route path="/api" element={<APIOverviewPage />} />
