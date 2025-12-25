@@ -7,13 +7,13 @@ import Callout from "@/components/docs/Callout";
 import CodeBlock from "@/components/docs/CodeBlock";
 
 const tocItems = [
-  { id: "introduction", title: "Introduction" },
-  { id: "step-1-prompt", title: "Step 1: Write Your Prompt" },
-  { id: "step-2-settings", title: "Step 2: Choose Settings" },
-  { id: "step-3-generate", title: "Step 3: Generate Image" },
-  { id: "step-4-download", title: "Step 4: Download & Share" },
-  { id: "prompt-tips", title: "Prompt Writing Tips" },
-  { id: "example-prompts", title: "Example Prompts" },
+  { id: "introduction", title: "Introduction", level: 2 },
+  { id: "step-1-prompt", title: "Step 1: Write Your Prompt", level: 2 },
+  { id: "step-2-settings", title: "Step 2: Choose Settings", level: 2 },
+  { id: "step-3-generate", title: "Step 3: Generate Image", level: 2 },
+  { id: "step-4-download", title: "Step 4: Download & Share", level: 2 },
+  { id: "prompt-tips", title: "Prompt Writing Tips", level: 2 },
+  { id: "example-prompts", title: "Example Prompts", level: 2 },
 ];
 
 const FirstGenerationPage = () => {
@@ -95,14 +95,15 @@ const FirstGenerationPage = () => {
 
               <div className="bg-card p-6 rounded-lg border border-border">
                 <h3 className="font-semibold text-foreground mb-3">Example Prompt Structure:</h3>
-                <CodeBlock language="text">
-{`[Subject] + [Style] + [Details] + [Mood/Atmosphere]
+                <CodeBlock 
+                  language="text"
+                  code={`[Subject] + [Style] + [Details] + [Mood/Atmosphere]
 
 Example:
 "A majestic dragon flying over snow-capped mountains, 
 digital art, dramatic lighting, sunset colors, 
 epic fantasy atmosphere, highly detailed"`}
-                </CodeBlock>
+                />
               </div>
             </section>
 
@@ -136,9 +137,11 @@ epic fantasy atmosphere, highly detailed"`}
                 </div>
               </div>
 
-              <Callout type="tip" className="mt-6">
-                <strong>Pro Tip:</strong> For your first image, start with the default settings. You can experiment with advanced options once you're comfortable with the basics.
-              </Callout>
+              <div className="mt-6">
+                <Callout type="tip">
+                  <strong>Pro Tip:</strong> For your first image, start with the default settings. You can experiment with advanced options once you're comfortable with the basics.
+                </Callout>
+              </div>
             </section>
 
             {/* Step 3: Generate */}

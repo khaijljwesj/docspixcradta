@@ -7,12 +7,12 @@ import TableOfContents from "@/components/layout/TableOfContents";
 import Callout from "@/components/docs/Callout";
 
 const tocItems = [
-  { id: "overview", title: "Account Settings Overview" },
-  { id: "profile-settings", title: "Profile Settings" },
-  { id: "security-settings", title: "Security & Privacy" },
-  { id: "notification-settings", title: "Notification Preferences" },
-  { id: "subscription-billing", title: "Subscription & Billing" },
-  { id: "delete-account", title: "Delete Account" },
+  { id: "overview", title: "Account Settings Overview", level: 2 },
+  { id: "profile-settings", title: "Profile Settings", level: 2 },
+  { id: "security-settings", title: "Security & Privacy", level: 2 },
+  { id: "notification-settings", title: "Notification Preferences", level: 2 },
+  { id: "subscription-billing", title: "Subscription & Billing", level: 2 },
+  { id: "delete-account", title: "Delete Account", level: 2 },
 ];
 
 const FeedbackButtons = () => {
@@ -195,9 +195,11 @@ const AccountSettingsPage = () => {
                 </div>
               </div>
 
-              <Callout type="warning" className="mt-6">
-                <strong>Security Alert:</strong> Never share your password or 2FA codes with anyone. PixCraft AI staff will never ask for your password.
-              </Callout>
+              <div className="mt-6">
+                <Callout type="warning">
+                  <strong>Security Alert:</strong> Never share your password or 2FA codes with anyone. PixCraft AI staff will never ask for your password.
+                </Callout>
+              </div>
             </section>
 
             {/* Notification Settings */}

@@ -7,13 +7,13 @@ import TableOfContents from "@/components/layout/TableOfContents";
 import Callout from "@/components/docs/Callout";
 
 const tocItems = [
-  { id: "introduction", title: "Introduction to PixCraft UI" },
-  { id: "main-dashboard", title: "Main Dashboard" },
-  { id: "prompt-area", title: "Prompt Input Area" },
-  { id: "settings-panel", title: "Settings Panel" },
-  { id: "generation-gallery", title: "Generation Gallery" },
-  { id: "sidebar-navigation", title: "Sidebar Navigation" },
-  { id: "keyboard-shortcuts", title: "Keyboard Shortcuts" },
+  { id: "introduction", title: "Introduction to PixCraft UI", level: 2 },
+  { id: "main-dashboard", title: "Main Dashboard", level: 2 },
+  { id: "prompt-area", title: "Prompt Input Area", level: 2 },
+  { id: "settings-panel", title: "Settings Panel", level: 2 },
+  { id: "generation-gallery", title: "Generation Gallery", level: 2 },
+  { id: "sidebar-navigation", title: "Sidebar Navigation", level: 2 },
+  { id: "keyboard-shortcuts", title: "Keyboard Shortcuts", level: 2 },
 ];
 
 const FeedbackButtons = () => {
@@ -141,9 +141,11 @@ const UIOverviewPage = () => {
                 </div>
               </div>
 
-              <Callout type="tip" className="mt-6">
-                <strong>Navigation Tip:</strong> Use the PixCraft AI logo to quickly return to the main dashboard from anywhere in the application.
-              </Callout>
+              <div className="mt-6">
+                <Callout type="tip">
+                  <strong>Navigation Tip:</strong> Use the PixCraft AI logo to quickly return to the main dashboard from anywhere in the application.
+                </Callout>
+              </div>
             </section>
 
             {/* Prompt Input Area */}
@@ -268,9 +270,11 @@ const UIOverviewPage = () => {
                 </div>
               </div>
 
-              <Callout type="info" className="mt-6">
-                <strong>Storage Note:</strong> Free accounts can store up to 100 images. Upgrade to Pro for unlimited storage.
-              </Callout>
+              <div className="mt-6">
+                <Callout type="info">
+                  <strong>Storage Note:</strong> Free accounts can store up to 100 images. Upgrade to Pro for unlimited storage.
+                </Callout>
+              </div>
             </section>
 
             {/* Sidebar Navigation */}
