@@ -42,7 +42,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
               <img 
                 src="https://i.imgur.com/NtsmLV8.png" 
                 alt="PixCraft AI Logo" 
-                className="w-8 h-8 object-contain"
+                className="w-10 h-10 object-contain"
               />
               <span className="font-bold text-lg text-foreground hidden sm:block">
                 PixCraft AI
