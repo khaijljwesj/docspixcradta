@@ -51,8 +51,8 @@ const BatchGenerationPage = () => {
       <title>AI Batch Image Generation - PixCraft AI | Generate Multiple Images at Once</title>
       <meta name="description" content="Generate multiple AI images simultaneously with PixCraft AI Batch Generation. Create variations, test prompts, and scale your content creation at pixcraftai.com." />
       
-      <div className="flex gap-10">
-        <article className="flex-1 min-w-0">
+      <div className="flex gap-10 px-6 py-8">
+        <article className="flex-1 min-w-0 max-w-4xl">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/60 mb-6">
             <Link to="/" className="hover:text-foreground transition-colors">Docs</Link>

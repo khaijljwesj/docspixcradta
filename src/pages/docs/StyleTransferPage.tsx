@@ -51,8 +51,8 @@ const StyleTransferPage = () => {
       <title>AI Style Transfer - PixCraft AI | Transform Photos into Art Styles</title>
       <meta name="description" content="Apply famous art styles to your photos with PixCraft AI Style Transfer. Convert images to Van Gogh, Monet, anime, and more artistic styles. Free AI art style conversion at pixcraftai.com." />
       
-      <div className="flex gap-10">
-        <article className="flex-1 min-w-0">
+      <div className="flex gap-10 px-6 py-8">
+        <article className="flex-1 min-w-0 max-w-4xl">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/60 mb-6">
             <Link to="/" className="hover:text-foreground transition-colors">Docs</Link>

@@ -51,8 +51,8 @@ const UIOverviewPage = () => {
       <title>UI Overview - PixCraft AI Interface Guide | Free AI Image Generator</title>
       <meta name="description" content="Complete guide to the PixCraft AI user interface. Learn about the dashboard, prompt area, settings panel, gallery, and navigation to maximize your AI art creation experience." />
       
-      <div className="flex gap-10">
-        <article className="flex-1 min-w-0">
+      <div className="flex gap-10 px-6 py-8">
+        <article className="flex-1 min-w-0 max-w-4xl">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/60 mb-6">
             <Link to="/" className="hover:text-foreground transition-colors">Docs</Link>

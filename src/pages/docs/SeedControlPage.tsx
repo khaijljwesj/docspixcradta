@@ -39,8 +39,8 @@ const SeedControlPage = () => {
       <meta name="description" content="Master seed control for reproducible AI image generation. Learn how seeds work, when to use fixed seeds, and techniques for consistent AI art results at pixcraftai.com." />
       <meta name="keywords" content="AI image seed, stable diffusion seed, reproducible AI art, fixed seed generation, random seed, PixCraft seed control" />
       
-      <div className="flex gap-10">
-        <article className="flex-1 min-w-0">
+      <div className="flex gap-10 px-6 py-8">
+        <article className="flex-1 min-w-0 max-w-4xl">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/60 mb-6">
             <Link to="/" className="hover:text-foreground transition-colors">Docs</Link>
             <ChevronRight className="h-4 w-4" />

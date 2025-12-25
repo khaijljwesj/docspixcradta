@@ -51,8 +51,8 @@ const BackgroundRemovalPage = () => {
       <title>AI Background Removal - PixCraft AI | Remove Image Backgrounds Instantly</title>
       <meta name="description" content="Remove backgrounds from images instantly with PixCraft AI. Free AI-powered background remover for product photos, portraits, and graphics. Get transparent PNG at pixcraftai.com." />
       
-      <div className="flex gap-10">
-        <article className="flex-1 min-w-0">
+      <div className="flex gap-10 px-6 py-8">
+        <article className="flex-1 min-w-0 max-w-4xl">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/60 mb-6">
             <Link to="/" className="hover:text-foreground transition-colors">Docs</Link>

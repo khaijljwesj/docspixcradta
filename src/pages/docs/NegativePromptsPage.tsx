@@ -40,8 +40,8 @@ const NegativePromptsPage = () => {
       <meta name="description" content="Master negative prompts to exclude unwanted elements from AI-generated images. Learn what terms to use and how to improve image quality at pixcraftai.com." />
       <meta name="keywords" content="negative prompt AI, exclude elements AI image, stable diffusion negative prompt, AI art negative prompts, PixCraft negative prompts" />
       
-      <div className="flex gap-10">
-        <article className="flex-1 min-w-0">
+      <div className="flex gap-10 px-6 py-8">
+        <article className="flex-1 min-w-0 max-w-4xl">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/60 mb-6">
             <Link to="/" className="hover:text-foreground transition-colors">Docs</Link>
             <ChevronRight className="h-4 w-4" />
