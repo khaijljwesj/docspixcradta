@@ -12,6 +12,11 @@ import InstallationPage from "./pages/docs/InstallationPage";
 import FirstGenerationPage from "./pages/docs/FirstGenerationPage";
 import AccountSettingsPage from "./pages/docs/AccountSettingsPage";
 import UIOverviewPage from "./pages/docs/UIOverviewPage";
+import ImageToImagePage from "./pages/docs/ImageToImagePage";
+import StyleTransferPage from "./pages/docs/StyleTransferPage";
+import InpaintingPage from "./pages/docs/InpaintingPage";
+import BackgroundRemovalPage from "./pages/docs/BackgroundRemovalPage";
+import BatchGenerationPage from "./pages/docs/BatchGenerationPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -33,13 +38,17 @@ const App = () => (
           <Route path="/docs/first-generation" element={<FirstGenerationPage />} />
           <Route path="/docs/account-settings" element={<AccountSettingsPage />} />
           <Route path="/docs/ui-overview" element={<UIOverviewPage />} />
-          {/* Placeholder routes - redirect to main docs for now */}
+          <Route path="/docs/image-to-image" element={<ImageToImagePage />} />
+          <Route path="/docs/style-transfer" element={<StyleTransferPage />} />
+          <Route path="/docs/inpainting" element={<InpaintingPage />} />
+          <Route path="/docs/background-removal" element={<BackgroundRemovalPage />} />
+          <Route path="/docs/batch-generation" element={<BatchGenerationPage />} />
+          {/* Placeholder routes */}
           <Route path="/docs/*" element={<Index />} />
           <Route path="/api" element={<APIOverviewPage />} />
           <Route path="/pricing" element={<Index />} />
           <Route path="/blog" element={<Index />} />
           <Route path="/community" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
