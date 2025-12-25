@@ -22,6 +22,10 @@ import ModelsPage from "./pages/docs/ModelsPage";
 import AdvancedParamsPage from "./pages/docs/AdvancedParamsPage";
 import NegativePromptsPage from "./pages/docs/NegativePromptsPage";
 import SeedControlPage from "./pages/docs/SeedControlPage";
+import EffectivePromptsPage from "./pages/docs/EffectivePromptsPage";
+import PromptExamplesPage from "./pages/docs/PromptExamplesPage";
+import MagicPromptPage from "./pages/docs/MagicPromptPage";
+import StyleKeywordsPage from "./pages/docs/StyleKeywordsPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -53,6 +57,10 @@ const App = () => (
           <Route path="/docs/advanced-parameters" element={<AdvancedParamsPage />} />
           <Route path="/docs/negative-prompts" element={<NegativePromptsPage />} />
           <Route path="/docs/seed-control" element={<SeedControlPage />} />
+          <Route path="/docs/effective-prompts" element={<EffectivePromptsPage />} />
+          <Route path="/docs/prompt-examples" element={<PromptExamplesPage />} />
+          <Route path="/docs/magic-prompt" element={<MagicPromptPage />} />
+          <Route path="/docs/style-keywords" element={<StyleKeywordsPage />} />
           {/* Placeholder routes */}
           <Route path="/docs/*" element={<Index />} />
           <Route path="/api" element={<APIOverviewPage />} />
