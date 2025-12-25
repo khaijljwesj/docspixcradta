@@ -26,6 +26,10 @@ import EffectivePromptsPage from "./pages/docs/EffectivePromptsPage";
 import PromptExamplesPage from "./pages/docs/PromptExamplesPage";
 import MagicPromptPage from "./pages/docs/MagicPromptPage";
 import StyleKeywordsPage from "./pages/docs/StyleKeywordsPage";
+import CanvasEditorPage from "./pages/docs/CanvasEditorPage";
+import ImageUpscalingPage from "./pages/docs/ImageUpscalingPage";
+import RemixVariationsPage from "./pages/docs/RemixVariationsPage";
+import CommunitySharingPage from "./pages/docs/CommunitySharingPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -61,6 +65,10 @@ const App = () => (
           <Route path="/docs/prompt-examples" element={<PromptExamplesPage />} />
           <Route path="/docs/magic-prompt" element={<MagicPromptPage />} />
           <Route path="/docs/style-keywords" element={<StyleKeywordsPage />} />
+          <Route path="/docs/canvas-editor" element={<CanvasEditorPage />} />
+          <Route path="/docs/image-upscaling" element={<ImageUpscalingPage />} />
+          <Route path="/docs/remix-variations" element={<RemixVariationsPage />} />
+          <Route path="/docs/community-sharing" element={<CommunitySharingPage />} />
           {/* Placeholder routes */}
           <Route path="/docs/*" element={<Index />} />
           <Route path="/api" element={<APIOverviewPage />} />
