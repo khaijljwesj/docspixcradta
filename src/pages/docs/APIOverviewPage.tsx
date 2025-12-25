@@ -1,365 +1,243 @@
+import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
-import { ChevronRight, Clock, ThumbsUp, ThumbsDown, ArrowLeft, ArrowRight, Copy, Check } from "lucide-react";
+import { ChevronRight, Clock, AlertTriangle, Bell, Code, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent } from "@/components/ui/card";
 import DocsLayout from "@/components/layout/DocsLayout";
-import TableOfContents from "@/components/layout/TableOfContents";
 import Callout from "@/components/docs/Callout";
-import CodeBlock from "@/components/docs/CodeBlock";
-
-const tocItems = [
-  { id: "overview", title: "Overview", level: 2 },
-  { id: "authentication", title: "Authentication", level: 2 },
-  { id: "base-url", title: "Base URL", level: 2 },
-  { id: "generate-image", title: "Generate Image Endpoint", level: 2 },
-  { id: "request-parameters", title: "Request Parameters", level: 3 },
-  { id: "response-format", title: "Response Format", level: 3 },
-  { id: "code-examples", title: "Code Examples", level: 2 },
-  { id: "rate-limits", title: "Rate Limits", level: 2 },
-];
-
-const pythonCode = `import requests
-
-API_KEY = "your-api-key-here"
-BASE_URL = "https://api.pixcraftai.com/v1"
-
-def generate_image(prompt, aspect_ratio="1:1", model="realistic"):
-    headers = {
-        "Authorization": f"Bearer {API_KEY}",
-        "Content-Type": "application/json"
-    }
-    
-    payload = {
-        "prompt": prompt,
-        "aspect_ratio": aspect_ratio,
-        "model": model,
-        "magic_prompt": True
-    }
-    
-    response = requests.post(
-        f"{BASE_URL}/generate",
-        headers=headers,
-        json=payload
-    )
-    
-    return response.json()
-
-# Example usage
-result = generate_image(
-    prompt="A serene mountain lake at sunset, photorealistic",
-    aspect_ratio="16:9"
-)
-print(result["image_url"])`;
-
-const javascriptCode = `const API_KEY = "your-api-key-here";
-const BASE_URL = "https://api.pixcraftai.com/v1";
-
-async function generateImage(prompt, options = {}) {
-  const response = await fetch(\`\${BASE_URL}/generate\`, {
-    method: "POST",
-    headers: {
-      "Authorization": \`Bearer \${API_KEY}\`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      prompt,
-      aspect_ratio: options.aspectRatio || "1:1",
-      model: options.model || "realistic",
-      magic_prompt: options.magicPrompt ?? true
-    })
-  });
-  
-  return response.json();
-}
-
-// Example usage
-const result = await generateImage(
-  "A serene mountain lake at sunset, photorealistic",
-  { aspectRatio: "16:9" }
-);
-console.log(result.image_url);`;
-
-const curlCode = `curl -X POST https://api.pixcraftai.com/v1/generate \\
-  -H "Authorization: Bearer your-api-key-here" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "prompt": "A serene mountain lake at sunset, photorealistic",
-    "aspect_ratio": "16:9",
-    "model": "realistic",
-    "magic_prompt": true
-  }'`;
 
 const APIOverviewPage = () => {
   return (
     <DocsLayout>
-      <div className="flex">
-        <article className="flex-1 min-w-0 px-6 py-8 max-w-4xl mx-auto xl:mx-0 xl:max-w-none xl:pr-8">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-            <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
-            <ChevronRight className="h-4 w-4" />
-            <Link to="/docs" className="hover:text-foreground transition-colors">Docs</Link>
-            <ChevronRight className="h-4 w-4" />
-            <span className="text-foreground">API Overview</span>
-          </nav>
+      <Helmet>
+        <title>API Overview - PixCraft AI API Status | PixCraft AI</title>
+        <meta name="description" content="PixCraft AI API service information. Currently, PixCraft AI does not provide public API access. Learn about our web-based platform and future API plans." />
+        <meta name="keywords" content="PixCraft AI API, API status, API availability, image generation API, PixCraft developer" />
+        <link rel="canonical" href="https://pixcraftai.com/docs/api-overview" />
+        <meta property="og:title" content="API Overview - PixCraft AI API Status" />
+        <meta property="og:description" content="Information about PixCraft AI API availability and current platform features." />
+        <meta property="og:type" content="article" />
+      </Helmet>
 
-          {/* Header */}
-          <div className="mb-8">
-            <h1 className="text-4xl font-bold gradient-text mb-4">API Overview</h1>
-            <p className="text-lg text-muted-foreground mb-4">
-              Integrate PixCraft AI's powerful image generation capabilities into your applications with our RESTful API.
+      <article className="max-w-4xl mx-auto px-6 py-12">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
+          <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
+          <ChevronRight className="h-4 w-4" />
+          <Link to="/docs" className="hover:text-foreground transition-colors">Docs</Link>
+          <ChevronRight className="h-4 w-4" />
+          <span className="text-foreground">API Overview</span>
+        </nav>
+
+        {/* Header */}
+        <header className="mb-8">
+          <div className="flex items-center gap-2 text-primary mb-4">
+            <Code className="h-5 w-5" />
+            <span className="text-sm font-medium uppercase tracking-wide">API Reference</span>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+            API Overview
+          </h1>
+          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+            <span className="flex items-center gap-1">
+              <Clock className="h-4 w-4" />
+              2 min read
+            </span>
+            <span>Last updated: December 2025</span>
+          </div>
+        </header>
+
+        {/* Main Notice */}
+        <Card className="border-2 border-amber-500/30 bg-amber-500/5 mb-12">
+          <CardContent className="p-8 text-center">
+            <div className="p-4 bg-amber-500/10 rounded-full inline-block mb-6">
+              <AlertTriangle className="h-10 w-10 text-amber-500" />
+            </div>
+            <h2 className="text-2xl font-bold text-foreground mb-4">
+              API Service Currently Unavailable
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              PixCraft AI does not currently provide a public API service. All image generation 
+              features are available exclusively through our web-based platform.
             </p>
-            <div className="flex items-center gap-4 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <Clock className="h-4 w-4" />
-                10 min read
-              </span>
-              <span>Last updated: December 2025</span>
+          </CardContent>
+        </Card>
+
+        <section className="mb-12">
+          <h2 className="text-3xl font-bold text-foreground mb-6">Current Status</h2>
+          <p className="text-muted-foreground mb-6 leading-relaxed">
+            At this time, PixCraft AI focuses on providing the best possible experience through our 
+            web application. We do not offer API access for programmatic image generation, and there 
+            are no developer endpoints available.
+          </p>
+
+          <Callout type="info" title="Web Platform Available">
+            <p>
+              All PixCraft AI features—including text-to-image generation, image-to-image transformation, 
+              background removal, style transfer, and more—are fully accessible through our web platform 
+              at <a href="https://pixcraftai.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">pixcraftai.com</a>.
+            </p>
+          </Callout>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-3xl font-bold text-foreground mb-6">Why No API?</h2>
+          <div className="space-y-4">
+            <div className="p-6 bg-card border border-border rounded-xl">
+              <h3 className="font-semibold text-foreground mb-2">Focus on User Experience</h3>
+              <p className="text-muted-foreground text-sm">
+                We're currently prioritizing our web platform to ensure the best possible user experience, 
+                with features like the Canvas Editor, Magic Prompt, and intuitive generation settings.
+              </p>
+            </div>
+            <div className="p-6 bg-card border border-border rounded-xl">
+              <h3 className="font-semibold text-foreground mb-2">Quality Control</h3>
+              <p className="text-muted-foreground text-sm">
+                By focusing on our web platform, we can maintain strict quality control and ensure 
+                all users get consistent, high-quality results.
+              </p>
+            </div>
+            <div className="p-6 bg-card border border-border rounded-xl">
+              <h3 className="font-semibold text-foreground mb-2">Resource Optimization</h3>
+              <p className="text-muted-foreground text-sm">
+                Our current infrastructure is optimized for the web experience, allowing us to offer 
+                competitive pricing and fast generation times.
+              </p>
             </div>
           </div>
+        </section>
 
-          {/* Content */}
-          <div className="prose prose-invert max-w-none">
-            <section id="overview" className="mb-12">
-              <h2 className="text-2xl font-bold text-foreground mb-4">Overview</h2>
-              <p className="text-muted-foreground mb-4">
-                The PixCraft AI API provides programmatic access to all our image generation features. 
-                Build AI-powered applications, automate workflows, or integrate AI images into your products.
-              </p>
-              
-              <div className="grid sm:grid-cols-3 gap-4 my-6">
-                <div className="p-4 rounded-lg border border-border bg-card">
-                  <p className="text-2xl font-bold text-primary">99.9%</p>
-                  <p className="text-sm text-muted-foreground">Uptime SLA</p>
-                </div>
-                <div className="p-4 rounded-lg border border-border bg-card">
-                  <p className="text-2xl font-bold text-primary">&lt;3s</p>
-                  <p className="text-sm text-muted-foreground">Avg. Response Time</p>
-                </div>
-                <div className="p-4 rounded-lg border border-border bg-card">
-                  <p className="text-2xl font-bold text-primary">10M+</p>
-                  <p className="text-sm text-muted-foreground">API Calls/Month</p>
-                </div>
+        <section className="mb-12">
+          <h2 className="text-3xl font-bold text-foreground mb-6">Future API Plans</h2>
+          <div className="bg-muted/30 border border-border rounded-xl p-6">
+            <div className="flex items-start gap-4">
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Bell className="h-5 w-5 text-primary" />
               </div>
-            </section>
-
-            <section id="authentication" className="mb-12">
-              <h2 className="text-2xl font-bold text-foreground mb-4">Authentication</h2>
-              <p className="text-muted-foreground mb-4">
-                All API requests require authentication using a Bearer token. Include your API key in the Authorization header:
-              </p>
-              
-              <CodeBlock
-                code={`Authorization: Bearer your-api-key-here`}
-                language="http"
-                filename="Authorization Header"
-              />
-
-              <Callout type="warning" title="Keep Your API Key Secure">
-                <p>Never expose your API key in client-side code or public repositories. Use environment variables and server-side requests.</p>
-              </Callout>
-            </section>
-
-            <section id="base-url" className="mb-12">
-              <h2 className="text-2xl font-bold text-foreground mb-4">Base URL</h2>
-              <p className="text-muted-foreground mb-4">
-                All API requests should be made to:
-              </p>
-              
-              <CodeBlock
-                code={`https://api.pixcraftai.com/v1`}
-                language="text"
-              />
-            </section>
-
-            <section id="generate-image" className="mb-12">
-              <h2 className="text-2xl font-bold text-foreground mb-4">Generate Image Endpoint</h2>
-              <p className="text-muted-foreground mb-4">
-                The main endpoint for generating images from text prompts.
-              </p>
-              
-              <div className="flex items-center gap-3 mb-4">
-                <span className="px-3 py-1 rounded-md bg-success/20 text-success font-mono text-sm font-semibold">
-                  POST
-                </span>
-                <code className="text-foreground">/generate</code>
-              </div>
-
-              <div id="request-parameters" className="mb-8">
-                <h3 className="text-xl font-semibold text-foreground mb-4">Request Parameters</h3>
-                
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b border-border">
-                        <th className="text-left py-3 px-4 text-foreground font-semibold">Parameter</th>
-                        <th className="text-left py-3 px-4 text-foreground font-semibold">Type</th>
-                        <th className="text-left py-3 px-4 text-foreground font-semibold">Required</th>
-                        <th className="text-left py-3 px-4 text-foreground font-semibold">Description</th>
-                      </tr>
-                    </thead>
-                    <tbody className="text-muted-foreground">
-                      <tr className="border-b border-border/50">
-                        <td className="py-3 px-4"><code className="text-primary">prompt</code></td>
-                        <td className="py-3 px-4">string</td>
-                        <td className="py-3 px-4">Yes</td>
-                        <td className="py-3 px-4">Text description of the image to generate</td>
-                      </tr>
-                      <tr className="border-b border-border/50">
-                        <td className="py-3 px-4"><code className="text-primary">aspect_ratio</code></td>
-                        <td className="py-3 px-4">string</td>
-                        <td className="py-3 px-4">No</td>
-                        <td className="py-3 px-4">Image ratio (1:1, 16:9, 9:16, etc.)</td>
-                      </tr>
-                      <tr className="border-b border-border/50">
-                        <td className="py-3 px-4"><code className="text-primary">model</code></td>
-                        <td className="py-3 px-4">string</td>
-                        <td className="py-3 px-4">No</td>
-                        <td className="py-3 px-4">Model to use (realistic, anime, 3d, artistic)</td>
-                      </tr>
-                      <tr className="border-b border-border/50">
-                        <td className="py-3 px-4"><code className="text-primary">magic_prompt</code></td>
-                        <td className="py-3 px-4">boolean</td>
-                        <td className="py-3 px-4">No</td>
-                        <td className="py-3 px-4">Enable AI prompt enhancement</td>
-                      </tr>
-                      <tr>
-                        <td className="py-3 px-4"><code className="text-primary">seed</code></td>
-                        <td className="py-3 px-4">integer</td>
-                        <td className="py-3 px-4">No</td>
-                        <td className="py-3 px-4">Random seed for reproducibility</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div id="response-format" className="mb-8">
-                <h3 className="text-xl font-semibold text-foreground mb-4">Response Format</h3>
-                
-                <CodeBlock
-                  code={`{
-  "id": "gen_abc123xyz",
-  "status": "completed",
-  "image_url": "https://cdn.pixcraftai.com/images/gen_abc123xyz.png",
-  "prompt": "A serene mountain lake at sunset",
-  "enhanced_prompt": "A serene mountain lake at sunset, golden hour lighting...",
-  "model": "realistic",
-  "aspect_ratio": "16:9",
-  "seed": 42,
-  "created_at": "2025-12-25T10:30:00Z"
-}`}
-                  language="json"
-                  filename="Response"
-                  showLineNumbers
-                />
-              </div>
-            </section>
-
-            <section id="code-examples" className="mb-12">
-              <h2 className="text-2xl font-bold text-foreground mb-4">Code Examples</h2>
-              
-              <Tabs defaultValue="python" className="w-full">
-                <TabsList className="bg-muted/50 mb-4">
-                  <TabsTrigger value="python">Python</TabsTrigger>
-                  <TabsTrigger value="javascript">JavaScript</TabsTrigger>
-                  <TabsTrigger value="curl">cURL</TabsTrigger>
-                </TabsList>
-                
-                <TabsContent value="python">
-                  <CodeBlock code={pythonCode} language="python" filename="generate.py" showLineNumbers />
-                </TabsContent>
-                
-                <TabsContent value="javascript">
-                  <CodeBlock code={javascriptCode} language="javascript" filename="generate.js" showLineNumbers />
-                </TabsContent>
-                
-                <TabsContent value="curl">
-                  <CodeBlock code={curlCode} language="bash" filename="Terminal" />
-                </TabsContent>
-              </Tabs>
-            </section>
-
-            <section id="rate-limits" className="mb-12">
-              <h2 className="text-2xl font-bold text-foreground mb-4">Rate Limits</h2>
-              <p className="text-muted-foreground mb-4">
-                API rate limits vary by plan:
-              </p>
-              
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-border">
-                      <th className="text-left py-3 px-4 text-foreground font-semibold">Plan</th>
-                      <th className="text-left py-3 px-4 text-foreground font-semibold">Requests/Minute</th>
-                      <th className="text-left py-3 px-4 text-foreground font-semibold">Requests/Day</th>
-                    </tr>
-                  </thead>
-                  <tbody className="text-muted-foreground">
-                    <tr className="border-b border-border/50">
-                      <td className="py-3 px-4">Pro</td>
-                      <td className="py-3 px-4">60</td>
-                      <td className="py-3 px-4">10,000</td>
-                    </tr>
-                    <tr className="border-b border-border/50">
-                      <td className="py-3 px-4">Team</td>
-                      <td className="py-3 px-4">200</td>
-                      <td className="py-3 px-4">50,000</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4">Enterprise</td>
-                      <td className="py-3 px-4">Custom</td>
-                      <td className="py-3 px-4">Unlimited</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <Callout type="info" title="Rate Limit Headers">
-                <p>Every API response includes rate limit headers: X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset.</p>
-              </Callout>
-            </section>
-          </div>
-
-          {/* Feedback */}
-          <div className="flex items-center gap-4 py-6 border-t border-border">
-            <span className="text-sm text-muted-foreground">Was this helpful?</span>
-            <Button variant="outline" size="sm" className="gap-2">
-              <ThumbsUp className="h-4 w-4" /> Yes
-            </Button>
-            <Button variant="outline" size="sm" className="gap-2">
-              <ThumbsDown className="h-4 w-4" /> No
-            </Button>
-          </div>
-
-          {/* Navigation */}
-          <div className="flex justify-between items-center py-8 border-t border-border">
-            <Link
-              to="/docs/faq"
-              className="group flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
               <div>
-                <p className="text-xs text-muted-foreground">Previous</p>
-                <p className="font-medium">FAQ</p>
+                <h3 className="font-semibold text-foreground mb-2">Stay Updated</h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  We're evaluating the possibility of offering API access in the future. If you're 
+                  interested in API access for your applications, we encourage you to:
+                </p>
+                <ul className="space-y-2 text-muted-foreground text-sm">
+                  <li className="flex items-center gap-2">
+                    <span className="w-2 h-2 bg-primary rounded-full"></span>
+                    Follow our official announcements for updates
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-2 h-2 bg-primary rounded-full"></span>
+                    Join our community for early access information
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-2 h-2 bg-primary rounded-full"></span>
+                    Contact us with your use case to help shape future development
+                  </li>
+                </ul>
               </div>
-            </Link>
-            <Link
-              to="/docs/api-auth"
-              className="group flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-right"
-            >
-              <div>
-                <p className="text-xs text-muted-foreground">Next</p>
-                <p className="font-medium">Authentication</p>
-              </div>
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            </div>
           </div>
-        </article>
+        </section>
 
-        {/* Table of Contents */}
-        <TableOfContents items={tocItems} />
-      </div>
+        <section className="mb-12">
+          <h2 className="text-3xl font-bold text-foreground mb-6">What You Can Do Now</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <Card className="border-border bg-card">
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-foreground mb-3">Use the Web Platform</h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  Access all PixCraft AI features through our easy-to-use web interface with no 
+                  coding required.
+                </p>
+                <Button asChild variant="outline" size="sm">
+                  <a href="https://pixcraftai.com" target="_blank" rel="noopener noreferrer">
+                    Visit PixCraft AI
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border bg-card">
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-foreground mb-3">Explore Our Plans</h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  Choose from Free, Basic, Premium, or Pro plans to get the credits and features 
+                  you need.
+                </p>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/docs/free-plan">
+                    View Pricing
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border bg-card">
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-foreground mb-3">Learn the Platform</h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  Check out our comprehensive documentation to master all PixCraft AI features.
+                </p>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/docs/quick-start">
+                    Quick Start Guide
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border bg-card">
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-foreground mb-3">Contact Us</h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  Have questions or specific API requirements? Reach out to discuss your needs.
+                </p>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/docs/contact">
+                    Contact Support
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <aside className="bg-gradient-to-r from-primary/10 to-primary/5 border border-primary/20 rounded-xl p-8 text-center mb-12">
+          <h2 className="text-2xl font-bold text-foreground mb-4">Ready to Create?</h2>
+          <p className="text-muted-foreground mb-6">
+            While API access isn't available, you can start creating amazing AI images right now on our platform.
+          </p>
+          <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
+            <a href="https://pixcraftai.com" target="_blank" rel="noopener noreferrer">
+              Start Creating
+            </a>
+          </Button>
+        </aside>
+
+        {/* Navigation */}
+        <div className="flex justify-between items-center py-8 border-t border-border">
+          <Link
+            to="/docs/pro-plan"
+            className="group flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+            <div>
+              <p className="text-xs text-muted-foreground">Previous</p>
+              <p className="font-medium">Pro Plan</p>
+            </div>
+          </Link>
+          <Link
+            to="/docs/contact"
+            className="group flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-right"
+          >
+            <div>
+              <p className="text-xs text-muted-foreground">Next</p>
+              <p className="font-medium">Contact Us</p>
+            </div>
+            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+      </article>
     </DocsLayout>
   );
 };

@@ -120,10 +120,6 @@ const navSections: { title?: string; items: NavItem[] }[] = [
         icon: <Code className="h-4 w-4" />,
         items: [
           { title: "API Overview", href: "/docs/api-overview" },
-          { title: "Authentication", href: "/docs/api-auth" },
-          { title: "Endpoints", href: "/docs/api-endpoints" },
-          { title: "Rate Limits", href: "/docs/rate-limits" },
-          { title: "Code Examples", href: "/docs/code-examples" },
         ],
       },
     ],
