@@ -128,8 +128,6 @@ const navSections: { title?: string; items: NavItem[] }[] = [
     title: "SUPPORT",
     items: [
       { title: "Contact Us", href: "/docs/contact", icon: <Phone className="h-4 w-4" /> },
-      { title: "Report Issues", href: "/docs/report-issues", icon: <Bug className="h-4 w-4" /> },
-      { title: "Feature Requests", href: "/docs/feature-requests", icon: <Lightbulb className="h-4 w-4" /> },
     ],
   },
 ];
