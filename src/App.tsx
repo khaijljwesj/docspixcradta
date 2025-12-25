@@ -37,6 +37,17 @@ import ProPlanPage from "./pages/docs/ProPlanPage";
 import ContactPage from "./pages/docs/ContactPage";
 import NotFound from "./pages/NotFound";
 
+// Service pages
+import MetadataGenerationPage from "./pages/services/MetadataGenerationPage";
+import AIPromptGeneratorPage from "./pages/services/AIPromptGeneratorPage";
+import Image2PromptPage from "./pages/services/Image2PromptPage";
+import AIHumanizerPage from "./pages/services/AIHumanizerPage";
+import ImageGeneratorPage from "./pages/services/ImageGeneratorPage";
+import VideoGeneratorPage from "./pages/services/VideoGeneratorPage";
+import AISpeechGeneratorPage from "./pages/services/AISpeechGeneratorPage";
+import ImageUpscalerPage from "./pages/services/ImageUpscalerPage";
+import BackgroundRemoverPage from "./pages/services/BackgroundRemoverPage";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -79,6 +90,18 @@ const App = () => (
           <Route path="/docs/premium-plan" element={<PremiumPlanPage />} />
           <Route path="/docs/pro-plan" element={<ProPlanPage />} />
           <Route path="/docs/contact" element={<ContactPage />} />
+          
+          {/* Service pages */}
+          <Route path="/services/metadata-generation" element={<MetadataGenerationPage />} />
+          <Route path="/services/ai-prompt-generator" element={<AIPromptGeneratorPage />} />
+          <Route path="/services/image2prompt" element={<Image2PromptPage />} />
+          <Route path="/services/ai-humanizer" element={<AIHumanizerPage />} />
+          <Route path="/services/image-generator" element={<ImageGeneratorPage />} />
+          <Route path="/services/video-generator" element={<VideoGeneratorPage />} />
+          <Route path="/services/ai-speech-generator" element={<AISpeechGeneratorPage />} />
+          <Route path="/services/image-upscaler" element={<ImageUpscalerPage />} />
+          <Route path="/services/background-remover" element={<BackgroundRemoverPage />} />
+          
           {/* Placeholder routes */}
           <Route path="/docs/*" element={<Index />} />
           <Route path="/api" element={<APIOverviewPage />} />
