@@ -103,7 +103,7 @@ const navSections: { title?: string; items: NavItem[] }[] = [
     ],
   },
   {
-    title: "PLANS AND PRICING",
+    title: "API & PRICING",
     items: [
       {
         title: "Plans & Pricing",
@@ -171,7 +171,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
           {navSections.map((section, sectionIndex) => (
             <div key={sectionIndex}>
               {section.title && (
-                <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-3 px-3">
+                <h3 className="text-xs font-semibold text-foreground/50 uppercase tracking-wider mb-3 px-3">
                   {section.title}
                 </h3>
               )}
@@ -184,23 +184,23 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
                         className={cn("sidebar-link", isActive(item.href) && "active")}
                         onClick={onClose}
                       >
-                        {item.icon}
+                        <span className="text-foreground/60">{item.icon}</span>
                         <span className="text-sm">{item.title}</span>
                       </Link>
                     ) : item.items ? (
                       <div>
                         <button
                           onClick={() => toggleExpand(item.title)}
-                          className="sidebar-link w-full justify-between group"
+                          className="sidebar-link w-full justify-between"
                         >
                           <span className="flex items-center gap-3">
-                            {item.icon}
+                            <span className="text-foreground/60">{item.icon}</span>
                             <span className="text-sm">{item.title}</span>
                           </span>
                           {expandedItems.includes(item.title) ? (
-                            <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                            <ChevronDown className="h-4 w-4 text-foreground/50" />
                           ) : (
-                            <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                            <ChevronRight className="h-4 w-4 text-foreground/50" />
                           )}
                         </button>
                         {expandedItems.includes(item.title) && (
@@ -210,8 +210,8 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
                                 <Link
                                   to={subItem.href}
                                   className={cn(
-                                    "block py-1.5 px-3 text-sm text-muted-foreground hover:text-foreground transition-colors",
-                                    isActive(subItem.href) && "text-primary font-medium"
+                                    "block py-1.5 px-3 text-sm text-foreground/70 hover:text-foreground transition-colors",
+                                    isActive(subItem.href) && "text-foreground bg-muted rounded"
                                   )}
                                   onClick={onClose}
                                 >
