@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { ChevronRight, ChevronDown, ThumbsUp, ThumbsDown, ArrowLeft, ArrowRight } from "lucide-react";
+import { ChevronRight, ThumbsUp, ThumbsDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import DocsLayout from "@/components/layout/DocsLayout";
+import { useState } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -101,6 +102,42 @@ const faqCategories = [
   },
 ];
 
+const FeedbackButtons = () => {
+  const [feedback, setFeedback] = useState<'yes' | 'no' | null>(null);
+  
+  return (
+    <div className="flex items-center gap-4 py-6 mt-8 border-t border-border">
+      <span className="text-sm text-muted-foreground">Was this helpful?</span>
+      <Button 
+        variant="outline" 
+        size="sm" 
+        className={`gap-2 transition-all duration-300 ${
+          feedback === 'yes' 
+            ? 'bg-green-500/20 border-green-500 text-green-400 scale-110' 
+            : 'hover:scale-105'
+        }`}
+        onClick={() => setFeedback(feedback === 'yes' ? null : 'yes')}
+      >
+        <ThumbsUp className={`h-4 w-4 transition-transform duration-300 ${feedback === 'yes' ? 'animate-bounce' : ''}`} /> 
+        Yes
+      </Button>
+      <Button 
+        variant="outline" 
+        size="sm" 
+        className={`gap-2 transition-all duration-300 ${
+          feedback === 'no' 
+            ? 'bg-red-500/20 border-red-500 text-red-400 scale-110' 
+            : 'hover:scale-105'
+        }`}
+        onClick={() => setFeedback(feedback === 'no' ? null : 'no')}
+      >
+        <ThumbsDown className={`h-4 w-4 transition-transform duration-300 ${feedback === 'no' ? 'animate-bounce' : ''}`} /> 
+        No
+      </Button>
+    </div>
+  );
+};
+
 const FAQPage = () => {
   return (
     <DocsLayout>
@@ -159,24 +196,16 @@ const FAQPage = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild className="bg-gradient-primary text-primary-foreground">
-              <Link to="/docs/contact">Contact Support</Link>
+              <a href="mailto:pixcraftai1@gmail.com">Contact Support</a>
             </Button>
             <Button asChild variant="outline">
-              <Link to="/community">Join Community</Link>
+              <a href="https://www.facebook.com/groups/pixcraftai" target="_blank" rel="noopener noreferrer">Join Community</a>
             </Button>
           </div>
         </section>
 
         {/* Feedback */}
-        <div className="flex items-center gap-4 py-6 mt-8 border-t border-border">
-          <span className="text-sm text-muted-foreground">Was this helpful?</span>
-          <Button variant="outline" size="sm" className="gap-2">
-            <ThumbsUp className="h-4 w-4" /> Yes
-          </Button>
-          <Button variant="outline" size="sm" className="gap-2">
-            <ThumbsDown className="h-4 w-4" /> No
-          </Button>
-        </div>
+        <FeedbackButtons />
 
         {/* Navigation */}
         <div className="flex justify-between items-center py-8 border-t border-border">
