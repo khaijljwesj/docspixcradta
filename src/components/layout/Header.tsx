@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, Menu, X, Moon, Sun, Sparkles } from "lucide-react";
+import { Search, Menu, X, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SearchDialog from "@/components/docs/SearchDialog";
 
@@ -39,9 +39,11 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
             </Button>
             
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center">
-                <Sparkles className="h-5 w-5 text-foreground" />
-              </div>
+              <img 
+                src="https://i.imgur.com/NtsmLV8.png" 
+                alt="PixCraft AI Logo" 
+                className="w-8 h-8 object-contain"
+              />
               <span className="font-bold text-lg text-foreground hidden sm:block">
                 PixCraft AI
               </span>
