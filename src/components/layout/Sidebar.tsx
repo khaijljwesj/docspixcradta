@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { 
   Home, 
@@ -132,11 +132,52 @@ const navSections: { title?: string; items: NavItem[] }[] = [
   },
 ];
 
+// Helper function to find which parent section contains the current route
+const findParentSection = (pathname: string): string[] => {
+  const expanded: string[] = [];
+  navSections.forEach((section) => {
+    section.items.forEach((item) => {
+      if (item.items) {
+        const hasActiveChild = item.items.some((subItem) => subItem.href === pathname);
+        if (hasActiveChild) {
+          expanded.push(item.title);
+        }
+      }
+    });
+  });
+  return expanded;
+};
+
 const Sidebar = ({ open, onClose }: SidebarProps) => {
   const location = useLocation();
-  const [expandedItems, setExpandedItems] = useState<string[]>(["Core Features", "Getting Started"]);
+  
+  // Get sections that should be expanded based on current route
+  const activeParentSections = useMemo(() => findParentSection(location.pathname), [location.pathname]);
+  
+  // Initialize with active sections expanded
+  const [expandedItems, setExpandedItems] = useState<string[]>(() => {
+    const initial = findParentSection(location.pathname);
+    return initial.length > 0 ? initial : ["Core Features", "Getting Started"];
+  });
 
-  const toggleExpand = (title: string) => {
+  // Keep parent sections expanded when route changes
+  useEffect(() => {
+    if (activeParentSections.length > 0) {
+      setExpandedItems((prev) => {
+        const newExpanded = [...prev];
+        activeParentSections.forEach((section) => {
+          if (!newExpanded.includes(section)) {
+            newExpanded.push(section);
+          }
+        });
+        return newExpanded;
+      });
+    }
+  }, [activeParentSections]);
+
+  const toggleExpand = (title: string, event: React.MouseEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
     setExpandedItems((prev) =>
       prev.includes(title) ? prev.filter((t) => t !== title) : [...prev, title]
     );
@@ -184,7 +225,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
                     ) : item.items ? (
                       <div>
                         <button
-                          onClick={() => toggleExpand(item.title)}
+                          onClick={(e) => toggleExpand(item.title, e)}
                           className="sidebar-link w-full justify-between"
                         >
                           <span className="flex items-center gap-3">
