@@ -6,12 +6,12 @@ import TableOfContents from "@/components/layout/TableOfContents";
 import Callout from "@/components/docs/Callout";
 
 const tocItems = [
-  { id: "what-is-pixcraft", title: "What is PixCraft AI?" },
-  { id: "system-requirements", title: "System Requirements" },
-  { id: "access-pixcraft", title: "How to Access PixCraft AI" },
-  { id: "create-account", title: "Create Your Account" },
-  { id: "browser-setup", title: "Browser Setup Tips" },
-  { id: "next-steps", title: "Next Steps" },
+  { id: "what-is-pixcraft", title: "What is PixCraft AI?", level: 2 },
+  { id: "system-requirements", title: "System Requirements", level: 2 },
+  { id: "access-pixcraft", title: "How to Access PixCraft AI", level: 2 },
+  { id: "create-account", title: "Create Your Account", level: 2 },
+  { id: "browser-setup", title: "Browser Setup Tips", level: 2 },
+  { id: "next-steps", title: "Next Steps", level: 2 },
 ];
 
 const InstallationPage = () => {
@@ -118,9 +118,11 @@ const InstallationPage = () => {
                 </ul>
               </div>
 
-              <Callout type="info" className="mt-6">
-                <strong>Mobile Users:</strong> PixCraft AI works great on smartphones and tablets! For the best mobile experience, we recommend using the latest version of Chrome or Safari.
-              </Callout>
+              <div className="mt-6">
+                <Callout type="info">
+                  <strong>Mobile Users:</strong> PixCraft AI works great on smartphones and tablets! For the best mobile experience, we recommend using the latest version of Chrome or Safari.
+                </Callout>
+              </div>
             </section>
 
             {/* How to Access */}
