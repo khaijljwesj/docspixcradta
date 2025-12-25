@@ -8,6 +8,10 @@ import QuickStartPage from "./pages/docs/QuickStartPage";
 import FAQPage from "./pages/docs/FAQPage";
 import APIOverviewPage from "./pages/docs/APIOverviewPage";
 import TextToImagePage from "./pages/docs/TextToImagePage";
+import InstallationPage from "./pages/docs/InstallationPage";
+import FirstGenerationPage from "./pages/docs/FirstGenerationPage";
+import AccountSettingsPage from "./pages/docs/AccountSettingsPage";
+import UIOverviewPage from "./pages/docs/UIOverviewPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -25,6 +29,10 @@ const App = () => (
           <Route path="/docs/faq" element={<FAQPage />} />
           <Route path="/docs/api-overview" element={<APIOverviewPage />} />
           <Route path="/docs/text-to-image" element={<TextToImagePage />} />
+          <Route path="/docs/installation" element={<InstallationPage />} />
+          <Route path="/docs/first-generation" element={<FirstGenerationPage />} />
+          <Route path="/docs/account-settings" element={<AccountSettingsPage />} />
+          <Route path="/docs/ui-overview" element={<UIOverviewPage />} />
           {/* Placeholder routes - redirect to main docs for now */}
           <Route path="/docs/*" element={<Index />} />
           <Route path="/api" element={<APIOverviewPage />} />
