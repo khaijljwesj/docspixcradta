@@ -199,7 +199,7 @@ const FAQPage = () => {
               <a href="mailto:pixcraftai1@gmail.com">Contact Support</a>
             </Button>
             <Button asChild variant="outline">
-              <a href="https://www.facebook.com/groups/pixcraftai" target="_blank" rel="noopener noreferrer">Join Community</a>
+              <a href="https://www.facebook.com/share/g/1JGtpDZeek/" target="_blank" rel="noopener noreferrer">Join Community</a>
             </Button>
           </div>
         </section>
