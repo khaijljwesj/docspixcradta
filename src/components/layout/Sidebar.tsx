@@ -15,7 +15,16 @@ import {
   ChevronDown,
   ChevronRight,
   Bug,
-  Lightbulb
+  Lightbulb,
+  Sparkles,
+  FileText,
+  Camera,
+  Brain,
+  Image,
+  Video,
+  Volume2,
+  Maximize,
+  Eraser
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -98,6 +107,26 @@ const navSections: { title?: string; items: NavItem[] }[] = [
           { title: "Image Upscaling", href: "/docs/upscaling" },
           { title: "Remix & Variations", href: "/docs/remix" },
           { title: "Community Sharing", href: "/docs/community" },
+        ],
+      },
+    ],
+  },
+  {
+    title: "SERVICES",
+    items: [
+      {
+        title: "AI Services",
+        icon: <Sparkles className="h-4 w-4" />,
+        items: [
+          { title: "Metadata Generation", href: "/services/metadata-generation" },
+          { title: "AI Prompt Generator", href: "/services/ai-prompt-generator" },
+          { title: "Image2Prompt Generator", href: "/services/image2prompt" },
+          { title: "AI Humanizer", href: "/services/ai-humanizer" },
+          { title: "Image Generator", href: "/services/image-generator" },
+          { title: "Video Generator", href: "/services/video-generator" },
+          { title: "AI Speech Generator", href: "/services/ai-speech-generator" },
+          { title: "Image Upscaler", href: "/services/image-upscaler" },
+          { title: "Background Remover", href: "/services/background-remover" },
         ],
       },
     ],
