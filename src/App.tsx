@@ -58,17 +58,17 @@ const App = () => (
           <Route path="/docs/batch-generation" element={<BatchGenerationPage />} />
           <Route path="/docs/aspect-ratios" element={<AspectRatiosPage />} />
           <Route path="/docs/models" element={<ModelsPage />} />
-          <Route path="/docs/advanced-parameters" element={<AdvancedParamsPage />} />
+          <Route path="/docs/advanced-params" element={<AdvancedParamsPage />} />
           <Route path="/docs/negative-prompts" element={<NegativePromptsPage />} />
           <Route path="/docs/seed-control" element={<SeedControlPage />} />
           <Route path="/docs/effective-prompts" element={<EffectivePromptsPage />} />
-          <Route path="/docs/prompt-examples" element={<PromptExamplesPage />} />
+          <Route path="/docs/prompt-gallery" element={<PromptExamplesPage />} />
           <Route path="/docs/magic-prompt" element={<MagicPromptPage />} />
           <Route path="/docs/style-keywords" element={<StyleKeywordsPage />} />
           <Route path="/docs/canvas-editor" element={<CanvasEditorPage />} />
-          <Route path="/docs/image-upscaling" element={<ImageUpscalingPage />} />
-          <Route path="/docs/remix-variations" element={<RemixVariationsPage />} />
-          <Route path="/docs/community-sharing" element={<CommunitySharingPage />} />
+          <Route path="/docs/upscaling" element={<ImageUpscalingPage />} />
+          <Route path="/docs/remix" element={<RemixVariationsPage />} />
+          <Route path="/docs/community" element={<CommunitySharingPage />} />
           {/* Placeholder routes */}
           <Route path="/docs/*" element={<Index />} />
           <Route path="/api" element={<APIOverviewPage />} />
