@@ -14,20 +14,6 @@ import {
   Phone,
   ChevronDown,
   ChevronRight,
-  Sparkles,
-  Image,
-  Wand2,
-  Layers,
-  Eraser,
-  ZoomIn,
-  RefreshCw,
-  Users,
-  FileCode,
-  Key,
-  Gauge,
-  DollarSign,
-  Building,
-  MessageSquare,
   Bug,
   Lightbulb
 } from "lucide-react";
@@ -177,15 +163,15 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed lg:sticky top-16 left-0 z-40 h-[calc(100vh-4rem)] w-72 bg-sidebar border-r border-border overflow-y-auto scrollbar-thin transition-transform duration-300",
+          "fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 bg-background border-r border-border overflow-y-auto scrollbar-thin transition-transform duration-300",
           open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
       >
-        <nav className="p-4 space-y-6">
+        <nav className="p-4 space-y-4">
           {navSections.map((section, sectionIndex) => (
             <div key={sectionIndex}>
               {section.title && (
-                <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 px-3">
+                <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-3 px-3">
                   {section.title}
                 </h3>
               )}
@@ -199,7 +185,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
                         onClick={onClose}
                       >
                         {item.icon}
-                        <span>{item.title}</span>
+                        <span className="text-sm">{item.title}</span>
                       </Link>
                     ) : item.items ? (
                       <div>
@@ -209,16 +195,16 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
                         >
                           <span className="flex items-center gap-3">
                             {item.icon}
-                            <span>{item.title}</span>
+                            <span className="text-sm">{item.title}</span>
                           </span>
                           {expandedItems.includes(item.title) ? (
-                            <ChevronDown className="h-4 w-4" />
+                            <ChevronDown className="h-4 w-4 text-muted-foreground" />
                           ) : (
-                            <ChevronRight className="h-4 w-4" />
+                            <ChevronRight className="h-4 w-4 text-muted-foreground" />
                           )}
                         </button>
                         {expandedItems.includes(item.title) && (
-                          <ul className="ml-6 mt-1 space-y-1 border-l border-border pl-3 animate-fade-in">
+                          <ul className="ml-7 mt-1 space-y-0.5 border-l border-border pl-3 animate-fade-in">
                             {item.items.map((subItem) => (
                               <li key={subItem.href}>
                                 <Link
@@ -243,15 +229,6 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
             </div>
           ))}
         </nav>
-
-        {/* Footer */}
-        <div className="p-4 border-t border-border mt-4">
-          <div className="glass-card p-3 rounded-lg">
-            <p className="text-xs text-muted-foreground">
-              Powered by <span className="gradient-text font-semibold">PixCraft AI</span>
-            </p>
-          </div>
-        </div>
       </aside>
     </>
   );
