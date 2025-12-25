@@ -34,6 +34,7 @@ import FreePlanPage from "./pages/docs/FreePlanPage";
 import BasicPlanPage from "./pages/docs/BasicPlanPage";
 import PremiumPlanPage from "./pages/docs/PremiumPlanPage";
 import ProPlanPage from "./pages/docs/ProPlanPage";
+import ContactPage from "./pages/docs/ContactPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -77,6 +78,7 @@ const App = () => (
           <Route path="/docs/basic-plan" element={<BasicPlanPage />} />
           <Route path="/docs/premium-plan" element={<PremiumPlanPage />} />
           <Route path="/docs/pro-plan" element={<ProPlanPage />} />
+          <Route path="/docs/contact" element={<ContactPage />} />
           {/* Placeholder routes */}
           <Route path="/docs/*" element={<Index />} />
           <Route path="/api" element={<APIOverviewPage />} />
