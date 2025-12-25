@@ -26,10 +26,10 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 glass-card border-b border-border/50">
-        <div className="flex items-center justify-between h-16 px-4 lg:px-6">
+      <header className="sticky top-0 z-50 bg-[hsl(0_0%_12%)] border-b border-border/50">
+        <div className="flex items-center justify-between h-14 px-4 lg:px-6">
           {/* Left: Logo and Mobile Menu */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-6">
             <Button
               variant="ghost"
               size="icon"
@@ -40,7 +40,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
             </Button>
             
             <Link to="/" className="flex items-center gap-2 group">
-              <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center glow-effect">
+              <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center">
                 <Sparkles className="h-5 w-5 text-primary-foreground" />
               </div>
               <span className="font-bold text-xl hidden sm:block">
@@ -48,24 +48,24 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
                 <span className="text-foreground"> AI</span>
               </span>
             </Link>
-          </div>
 
-          {/* Center: Navigation Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-8">
-            <Link to="/" className="nav-link active">Home</Link>
-            <Link to="/docs" className="nav-link">Docs</Link>
-            <Link to="/api" className="nav-link">API</Link>
-            <Link to="/pricing" className="nav-link">Pricing</Link>
-            <Link to="/blog" className="nav-link">Blog</Link>
-            <Link to="/community" className="nav-link">Community</Link>
-          </nav>
+            {/* Center: Navigation Links (Desktop) */}
+            <nav className="hidden lg:flex items-center gap-6 ml-4">
+              <Link to="/" className="text-foreground font-medium text-sm hover:text-primary transition-colors">Home</Link>
+              <Link to="/docs" className="text-muted-foreground text-sm hover:text-foreground transition-colors">Docs</Link>
+              <Link to="/api" className="text-muted-foreground text-sm hover:text-foreground transition-colors">API</Link>
+              <Link to="/pricing" className="text-muted-foreground text-sm hover:text-foreground transition-colors">Pricing</Link>
+              <Link to="/blog" className="text-muted-foreground text-sm hover:text-foreground transition-colors">Blog</Link>
+              <Link to="/community" className="text-muted-foreground text-sm hover:text-foreground transition-colors">Community</Link>
+            </nav>
+          </div>
 
           {/* Right: Search, Theme, CTA */}
           <div className="flex items-center gap-3">
             {/* Search Button */}
             <Button
               variant="outline"
-              className="hidden md:flex items-center gap-2 text-muted-foreground hover:text-foreground px-3"
+              className="hidden md:flex items-center gap-2 text-muted-foreground hover:text-foreground px-3 h-9 bg-muted/30 border-border"
               onClick={() => setSearchOpen(true)}
             >
               <Search className="h-4 w-4" />
@@ -85,12 +85,12 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
             </Button>
 
             {/* Theme Toggle */}
-            <Button variant="ghost" size="icon" onClick={toggleTheme}>
+            <Button variant="ghost" size="icon" onClick={toggleTheme} className="text-muted-foreground hover:text-foreground">
               {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
 
             {/* Get Started CTA */}
-            <Button className="hidden sm:flex bg-gradient-primary hover:opacity-90 text-primary-foreground glow-effect">
+            <Button className="hidden sm:flex bg-gradient-primary hover:opacity-90 text-primary-foreground font-medium h-9 px-4">
               Get Started
             </Button>
           </div>
