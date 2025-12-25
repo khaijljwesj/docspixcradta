@@ -9,6 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import StructuredData from "@/components/seo/StructuredData";
 
 const faqCategories = [
   {
@@ -139,8 +140,23 @@ const FeedbackButtons = () => {
 };
 
 const FAQPage = () => {
+  // Flatten all FAQs for structured data
+  const allFaqs = faqCategories.flatMap(category => 
+    category.items.map(item => ({
+      question: item.question,
+      answer: item.answer
+    }))
+  );
+
   return (
     <DocsLayout>
+      <StructuredData
+        type="FAQPage"
+        title="Frequently Asked Questions - PixCraft AI"
+        description="Find answers to common questions about PixCraft AI including features, pricing, image generation, and more."
+        url="/docs/faq"
+        faqs={allFaqs}
+      />
       <div className="max-w-4xl mx-auto px-6 py-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
