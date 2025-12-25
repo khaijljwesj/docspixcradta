@@ -52,8 +52,8 @@ const ImageToImagePage = () => {
       <title>Image-to-Image AI Transformation - PixCraft AI | Transform Photos with AI</title>
       <meta name="description" content="Learn how to use PixCraft AI's Image-to-Image feature to transform existing photos. Change styles, enhance quality, and create variations of your images using AI at pixcraftai.com." />
       
-      <div className="flex gap-10">
-        <article className="flex-1 min-w-0">
+      <div className="flex gap-10 px-6 py-8">
+        <article className="flex-1 min-w-0 max-w-4xl">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/60 mb-6">
             <Link to="/" className="hover:text-foreground transition-colors">Docs</Link>

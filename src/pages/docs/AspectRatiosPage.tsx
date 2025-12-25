@@ -39,8 +39,8 @@ const AspectRatiosPage = () => {
       <meta name="description" content="Complete guide to aspect ratios for AI image generation. Learn which dimensions work best for social media, prints, wallpapers, and more. Optimize your AI art at pixcraftai.com." />
       <meta name="keywords" content="aspect ratio AI image, image dimensions, 16:9 ratio, 1:1 square image, AI art size, PixCraft AI dimensions" />
       
-      <div className="flex gap-10">
-        <article className="flex-1 min-w-0">
+      <div className="flex gap-10 px-6 py-8">
+        <article className="flex-1 min-w-0 max-w-4xl">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/60 mb-6">
             <Link to="/" className="hover:text-foreground transition-colors">Docs</Link>
             <ChevronRight className="h-4 w-4" />

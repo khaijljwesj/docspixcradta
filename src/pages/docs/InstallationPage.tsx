@@ -21,8 +21,8 @@ const InstallationPage = () => {
       <title>Installation & Setup Guide - PixCraft AI | Free AI Image Generator</title>
       <meta name="description" content="Learn how to set up and start using PixCraft AI, the free AI image generator. Step-by-step installation guide for beginners. No download required - works in your browser." />
       
-      <div className="flex gap-10">
-        <article className="flex-1 min-w-0">
+      <div className="flex gap-10 px-6 py-8">
+        <article className="flex-1 min-w-0 max-w-4xl">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/60 mb-6">
             <Link to="/" className="hover:text-foreground transition-colors">Docs</Link>
